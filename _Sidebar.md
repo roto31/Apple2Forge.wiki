@@ -16,6 +16,7 @@
 **How it works**
 - [Architecture](Architecture)
 - [Signal Flow](Signal-Flow)
+- [Technical References](Technical-References)
 
 **Building and tools**
 - [Building from Source](Building-from-Source)

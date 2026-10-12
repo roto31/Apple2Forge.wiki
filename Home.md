@@ -71,6 +71,7 @@ Or build the app with `tools/60_build_app.sh` and drop the disk on its **Build**
 | [Command-line tools](Command-Line-Tools) | Every script, and the app's command-line modes |
 | [Architecture](Architecture) | Components, processes, files and folders |
 | [Signal flow](Signal-Flow) | Diagrams of launch, keyboard, disk swap, focus, the Build tab and the pipelines |
+| [Technical references](Technical-References) | The Apple manuals and ROMs the emulator was checked against, with page numbers |
 | [Troubleshooting](Troubleshooting) | Error messages and what to do |
 | [FAQ](FAQ) | Common questions |
 | [Credits](Credits) | The Asimov archive and mirror the games come from, their publishers, and the software this project builds on |
