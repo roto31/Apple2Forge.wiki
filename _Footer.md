@@ -1,1 +1,1 @@
-Apple2Forge · MIT licence · No Apple ROMs or disk images are included · [Repository](https://github.com/roto31/Apple2Forge) · [Releases](https://github.com/roto31/Apple2Forge/releases) · Generated from the repository's `docs/`; edit there, not here.
+Apple2Forge · MIT licence · No Apple system ROMs or disk images are included ([firmware notice](Third-Party-Notices#apple-firmware)) · [Repository](https://github.com/roto31/Apple2Forge) · [Releases](https://github.com/roto31/Apple2Forge/releases) · Generated from the repository's `docs/`; edit there, not here.
