@@ -1,6 +1,6 @@
 # Educational library
 
-The **Library** menu lists about 1,200 educational titles from the Asimov archive's educational collection, grouped by subject. They are downloaded onto your Mac only when you ask.
+The **Library** menu lists about 1,200 educational titles from the Asimov Apple II archive's educational collection, grouped by subject. They are downloaded onto your Mac only when you ask, from <https://mirrors.apple2.org.za/ftp.apple.asimov.net/images/educational/>. The archive, the mirror and the original publishers (MECC, Scholastic, Sunburst and others) are credited in [Credits](Credits).
 
 ## Download
 

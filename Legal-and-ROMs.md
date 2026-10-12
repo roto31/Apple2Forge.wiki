@@ -23,4 +23,4 @@ The build checks every byte of the emulator and of the app bundle against the Ap
 
 ## Trademarks
 
-Apple, Apple II, Apple ][+, Apple //e and Disk II are trademarks of Apple Inc. MECC and Number Munchers belong to their respective owners. This project is not affiliated with or endorsed by any of them.
+Apple, Apple II, Apple ][+, Apple //e and Disk II are trademarks of Apple Inc. MECC, Number Munchers and the other programs and publishers in the library belong to their respective owners. This project is not affiliated with or endorsed by any of them. The sources and publishers are credited in [Credits](Credits).

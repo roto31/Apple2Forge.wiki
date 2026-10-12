@@ -9,6 +9,14 @@ All notable changes to Apple2Forge are listed here. Format: [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+- `tools/25_check_t1.sh APP.app`: boots a T1 app's own emulator and disk without a window on the Apple ][+ and reports whether the disk starts, using the same rules as the library's compatibility check (exit 0 boots, 1 does not, 2 can't check). Measured results for 10 disks are in [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk#results-so-far).
+
+### Docs
+- New guide: [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk). It covers requirements, step-by-step commands, what each gate checks, the boot check, limits (Apple ][+ only, one disk, read-only, ROM needed on every Mac), troubleshooting, and the Number Munchers-only T2 path.
+- New page: [Credits](Credits). It credits the Asimov Apple II archive, the folder the library downloads from (<https://mirrors.apple2.org.za/ftp.apple.asimov.net/images/educational/>) on the APPLE2.ORG.ZA mirror, the original publishers (MECC, Scholastic, Sunburst and others), and the software Apple2Forge builds on. It's linked from the README, library, legal and notices pages, and the wiki footer.
+- Corrected the description of the disk-to-app tools. They are not "standalone": a T1 app needs your own Apple II+ ROM installed on the Mac that runs it. T1 emulates the Apple ][+ only and has been tested end to end with Number Munchers only. T2 works for Number Munchers v1.3 only. See [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk).
+
 ## [0.1.0] - 2026-10-11
 
 First public release.
@@ -21,7 +29,7 @@ First public release.
 - Enhanced Apple //e emulation (128K, 65C02, 80 columns) for titles that need it. Other titles run on an Apple ][+ with a 16K Language Card.
 - Display keys F3–F6 (hi-res colour modes, phosphor persistence) and a joystick mode on F7. See [Playing games](Playing-Games).
 - Command-line modes: `--dump-menu`, `--print-library`, `--set-library=DIR`, `--download-to=DIR`, `--print-launch=ID`. See [Command-line tools](Command-Line-Tools#apple2forge-command-line-modes).
-- Developer tools that turn a disk image you own into a standalone Mac app: an emulator wrap (T1), and a recompiled "T2-hybrid" build for Number Munchers. See [Command-line tools](Command-Line-Tools).
+- Developer tools that wrap an Apple ][+ disk image you own into a Mac app (T1, emulator wrap; needs your own ROM installed to run; tested end to end with Number Munchers), and a recompiled "T2-hybrid" build for Number Munchers v1.3 only. See [Command-line tools](Command-Line-Tools).
 
 ### Fixed
 - Up and Down arrows work on the Apple ][+ as well as the //e. They send Ctrl-K and Ctrl-J, which II+ games such as Number Munchers read as up and down.

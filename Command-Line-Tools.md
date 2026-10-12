@@ -1,6 +1,6 @@
 # Command-line tools
 
-Everything Apple2Forge does with the library is done by scripts in `tools/`, which also work on their own. There are also tools that turn a single disk image you own into a standalone Mac app. Every script has `--help`; most have `--dry-run`.
+Everything Apple2Forge does with the library is done by scripts in `tools/`, which also work on their own. There are also tools that wrap a single Apple ][+ disk image you own into a Mac app; the app needs your own Apple II+ ROM installed on the Mac that runs it. The step-by-step guide, with limits, is [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk). Every script has `--help`; most have `--dry-run`.
 
 > **Personal use only.** An app built from a disk image contains the software on that disk, which is copyrighted. Don't share apps you build, or the disk images in them.
 
@@ -75,6 +75,12 @@ tools/20_wrap_t1.sh "My Disk.dsk" --name "My Game"   # → work/<disk>/t1/My Gam
 ```
 
 The app loads `apple2plus.rom` from `~/Library/Application Support/Apple2Forge/roms/` each time it starts, and shows an alert if the file is missing. An existing app with the same name is first moved to `<name>.app.backup-<time>`.
+
+```bash
+tools/25_check_t1.sh "work/<disk>/t1/My Game.app"  # headless boot check on the Apple ][+; exit 0 boots, 1 not, 2 can't check
+```
+
+The boot check shows whether the disk starts, not whether the program works. T1 emulates the Apple ][+ only, holds one disk, and doesn't save. Full steps, limits and measured results: [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk).
 
 ### T2-hybrid: recompiled to native code
 

@@ -14,7 +14,7 @@ The one it needs: an Apple ][+ (64K) for most titles, or an enhanced Apple //e (
 
 ## Can I use my own disk images?
 
-The library comes from the Asimov archive's educational collection. For your own disks, the [command-line tools](Command-Line-Tools) can run them in `a2emu` directly, or turn one into a standalone Mac app.
+Not from the app's menus: the Library menu lists only the downloaded collection from the [Asimov archive's educational folder](https://mirrors.apple2.org.za/ftp.apple.asimov.net/images/educational/) (see [Credits](Credits)). For your own disks, the [command-line tools](Command-Line-Tools) can run them in `a2emu` directly, or wrap an Apple ][+ disk into a Mac app that needs your ROM installed to run. See [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk).
 
 ## Can I move the library to another drive?
 
@@ -38,4 +38,4 @@ Notarization needs a paid Apple Developer ID. Releases are ad-hoc signed instead
 
 ## What are T1 and T2?
 
-Two ways of turning a disk into a Mac app. **T1** wraps the original program in an emulator. **T2-hybrid** translates the program's 6502 code to C and compiles it natively, with an interpreter for any code that wasn't translated. See [Command-line tools](Command-Line-Tools).
+Two ways of turning a disk into a Mac app. **T1** wraps the original program in an Apple ][+ emulator. It accepts any 140K disk the analyzer supports, but has been tested end to end only with Number Munchers. **T2-hybrid** translates the program's 6502 code to C and compiles it natively, with an interpreter for any code that wasn't translated; its scripts work only for Number Munchers v1.3. See [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk).

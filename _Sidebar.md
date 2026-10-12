@@ -16,8 +16,10 @@
 **Building and tools**
 - [Building from Source](Building-from-Source)
 - [Command-Line Tools](Command-Line-Tools)
+- [Make a Mac App from Your Disk](Make-a-Mac-App-from-Your-Disk)
 
 **Project**
+- [Credits](Credits)
 - [Changelog](Changelog)
 - [Legal and ROMs](Legal-and-ROMs)
 - [Third-Party Notices](Third-Party-Notices)

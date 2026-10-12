@@ -159,16 +159,17 @@ A boot counts as failed if the screen is blank, shows an error or a bare prompt,
 
 ## T1 and T2 build stages
 
-These [command-line tools](Command-Line-Tools) turn a disk image you own into a standalone app.
+These [command-line tools](Command-Line-Tools) turn a disk image you own into a Mac app. T1 accepts any 140K disk the analyzer supports and runs it on an emulated Apple ][+; the app loads your ROM at launch. The T2 path works only for Number Munchers v1.3. See [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk).
 
 ```mermaid
 flowchart LR
   DSK[(Your .dsk)] --> AN["10_analyze.sh<br/>analysis.json"]
   AN --> T1["20_wrap_t1.sh<br/>T1 app: a2emu + disk,<br/>ROM loaded at launch"]
-  DSK --> CAP["30_capture.sh<br/>snapshots at known points,<br/>executed code"]
+  T1 --> CHK["25_check_t1.sh<br/>headless boot check<br/>on the Apple ][+"]
+  DSK -->|Number Munchers only| CAP["30_capture.sh<br/>snapshots at known points,<br/>executed code"]
   CAP --> COV["40_coverage.sh<br/>replay scripted sessions,<br/>coverage.json"]
   COV --> REC["50_recompile.sh<br/>apple2tc → C → native,<br/>frame-hash comparison with a2emu"]
   REC --> T2["55_wrap_t2.sh<br/>T2-hybrid app:<br/>native code + 6502 interpreter fallback"]
 ```
 
-Each stage writes to `work/<disk>/` and has a matching gate script in `tests/`.
+Each stage writes to `work/<disk>/` and has a matching gate script in `tests/`. All of these gates assert Number Munchers specifics (its analysis, title screen, code addresses and play sessions), so they pass only for that disk.

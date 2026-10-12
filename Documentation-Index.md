@@ -17,10 +17,12 @@
 ## Building and tools
 
 - [Building from source](Building-from-Source): building the emulator and the app yourself.
-- [Command-line tools](Command-Line-Tools): the scripts behind the app, and turning a disk you own into a Mac app.
+- [Command-line tools](Command-Line-Tools): the scripts behind the app.
+- [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk): wrap an Apple ][+ disk you own into a Mac app, check that it boots, and the limits.
 
 ## Project
 
+- [Credits](Credits): the Asimov archive, the educational publishers, and the software Apple2Forge builds on.
 - [Changelog](Changelog)
 - [Legal and ROMs](Legal-and-ROMs)
 - [Third-party notices](Third-Party-Notices)

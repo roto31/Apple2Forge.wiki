@@ -97,4 +97,4 @@ SOFTWARE.
 
 ## Disk images
 
-No disk images are in this repository or in the app. The library download fetches images from the [Asimov archive mirror](https://mirrors.apple2.org.za/ftp.apple.asimov.net/images/educational/) onto your Mac, when you ask for it. The software on those images belongs to its copyright holders.
+No disk images are in this repository or in the app. The library download fetches images from the [Asimov archive mirror](https://mirrors.apple2.org.za/ftp.apple.asimov.net/images/educational/) onto your Mac, when you ask for it. The software on those images belongs to its copyright holders. The archive, the mirror and the publishers are credited in [Credits](Credits).
