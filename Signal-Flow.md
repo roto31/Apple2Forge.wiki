@@ -1,6 +1,6 @@
 # Signal flow
 
-These diagrams follow each interaction from the click or key press to the emulated Apple II, using the names in the source code. For the overall structure, see [Architecture](Architecture).
+These diagrams follow each interaction from the click or key press to the emulated Apple II, or from a dropped disk to a built app, using the names in the source code. For the overall structure, see [Architecture](Architecture).
 
 ## Starting a title
 
@@ -157,9 +157,45 @@ flowchart TD
 
 A boot counts as failed if the screen is blank, shows an error or a bare prompt, or the CPU hit an invalid instruction. Blank screens are retried for up to 2 minutes, for slow loaders.
 
+## Build tab
+
+A drop on the Build tab, or on the app icon, runs the [toolkit](Native-Conversion-Toolkit)'s scripts in the project folder, one disk at a time. See [Apple2Forge: Build tab](Apple2Forge-App#build-tab).
+
+```mermaid
+sequenceDiagram
+  actor User
+  participant Tab as Build tab (BuildWindow)
+  participant Queue as BuildQueue
+  participant Pipe as BuildPipeline
+  participant Run as ScriptRunner
+  participant Proj as Project folder (tools/*.sh)
+  participant Out as builds/#lt;disk#gt;/
+
+  User->>Tab: drop .dsk / .do / .po / .nib (or open on the app icon)
+  Tab->>Queue: add(disk), other file types are refused with a message
+  Queue->>Queue: ProjectTools.locate(): Settings, Info.plist, or folders above the app
+  alt no project folder
+    Queue-->>User: Analyze FAILED: "Choose it in Apple2Forge > Settings"
+  end
+  Queue->>Pipe: run(disk, attemptT2)
+  Pipe->>Run: tools/10_analyze.sh
+  Run->>Proj: bash, log to logs/
+  Pipe->>Run: tools/20_wrap_t1.sh (if Analyze marks the disk supported)
+  Pipe->>Pipe: BuildProfile: disk SHA-256 in tools/t2/profiles.json?
+  alt Try T2 chosen and profiled
+    Pipe->>Run: 30_capture.sh, 40_coverage.sh, 50_recompile.sh, 55_wrap_t2.sh
+  end
+  Pipe->>Out: move the old results to previous-#lt;time#gt;/, copy apps, analysis and reports
+  Pipe->>Pipe: CompatibilityReport: tier, reasons, T2 verdict, next steps
+  Pipe-->>Tab: stage results (PASS / FAIL / SKIPPED), report.md, report.json
+  User->>Tab: Export T1 App… / Try T2 / Record Coverage… / Report
+```
+
+**Cancel**, or quitting the app, stops the running stage script and its child processes, and the report says the stage was cancelled.
+
 ## T1 and T2 build stages
 
-These [command-line tools](Command-Line-Tools) turn a disk image you own into a Mac app. T1 accepts any 140K disk the analyzer supports and runs it on an emulated Apple ][+; the app loads your ROM at launch. The T2 path works only for Number Munchers v1.3. See [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk).
+These [command-line tools](Command-Line-Tools) turn a disk image you own into a Mac app. The Build tab runs the same scripts. T1 accepts any 140K disk the analyzer supports and runs it on an emulated Apple ][+; the app loads your ROM at launch. The T2 path works only for Number Munchers v1.3. See [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk).
 
 ```mermaid
 flowchart LR

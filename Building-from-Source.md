@@ -4,7 +4,7 @@ You can build the emulator and the app yourself. The build downloads the upstrea
 
 ## Prerequisites
 
-- macOS 14 or later.
+- macOS 14 or later. Tested on Apple silicon (arm64) only.
 - Xcode or the Xcode Command Line Tools, for `clang++`, `swift`, `git` and `perl`.
 - `cmake` and `python3`: `brew install cmake python3` if `tools/00_setup.sh` reports them missing.
 
@@ -52,7 +52,11 @@ It then builds `a2emu` and checks the result:
 
 ### 4. `tools/60_build_app.sh`
 
-Builds the Swift package in `app/Apple2Forge/` (`swift build -c release`) and assembles `build/Apple2Forge.app`. It copies in `a2emu` and the library scripts and rules: the download, catalog and compatibility-check scripts and their `library/*.json` rules. Then it checks that no ROM or disk image is in the bundle, and ad-hoc signs it. An existing app is moved to `build/Apple2Forge.backup-<time>.app` first.
+Builds the Swift package in `app/Apple2Forge/` (`swift build -c release`) and assembles `build/Apple2Forge.app`. It copies in `a2emu` and the library scripts and rules: the download, catalog and compatibility-check scripts and their `library/*.json` rules. It records this checkout in `Info.plist` as the project folder, so the **Build** tab works without choosing it in Settings. Then it checks that no ROM or disk image is in the bundle, and ad-hoc signs it. An existing app is moved to `build/Apple2Forge.backup-<time>.app` first.
+
+`--release` builds `build/release/Apple2Forge.app` for distribution instead. It records no project folder and strips debug symbols, which contain source paths. A gate then fails the build if this checkout's path, or your home folder's, appears in any file. Releases on GitHub are built this way.
+
+The toolkit stages the Build tab runs are not bundled. They stay in the checkout: see [Apple2Forge](Apple2Forge-App#build-tab).
 
 ## Running from the build folder
 
@@ -61,12 +65,13 @@ A development build run from the repository (`swift run` in `app/Apple2Forge/`) 
 ## Tests
 
 ```bash
-(cd app/Apple2Forge && swift test)                 # Swift unit tests (catalog, launch arguments, locations)
+(cd app/Apple2Forge && swift test)                 # Swift unit tests (catalog, launch, locations, build tool)
 python3 -m unittest discover -s tests -p 'test_*.py'   # Python unit tests (analyzer, catalog, compatibility check)
 tests/stage6_iie_gate.sh                          # //e emulation (needs the //e ROMs)
 tests/stage6_disk_swap.sh                         # disk mount/eject while running
 tests/stage6_disk_order_gate.sh                   # ProDOS-order images
 tests/stage6_library_gate.sh                      # the app end to end (needs a downloaded library)
+tests/stage6_build_gate.sh [--no-ui] [--skip-t2]  # the Build tab, gates B1–B11 (needs the Number Munchers disks)
 ```
 
-The `stage1`–`stage5` gates test the [command-line tools](Command-Line-Tools) and need your own copy of the disk they were written for.
+The `stage1`–`stage5` gates test the [command-line tools](Command-Line-Tools) and need your own copy of the disk they were written for, as does the build gate.

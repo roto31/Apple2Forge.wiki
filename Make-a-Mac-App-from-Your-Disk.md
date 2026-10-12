@@ -98,9 +98,22 @@ Double-click the app in the Finder, or run `open "work/my-disk/t1/My Game.app"`.
 
 The keyboard, joystick mode (F7) and display keys (F3–F6) work as in [Playing games](Playing-Games). Close the window to quit. The emulator's messages go to `~/Library/Logs/Apple2Forge/<App Name>.log`.
 
+## Using the Build tab instead
+
+[Apple2Forge](Apple2Forge-App#build-tab)'s **Build** tab runs the same steps without Terminal:
+
+1. Do step 1 above once.
+2. Build the app with `tools/60_build_app.sh` and open `build/Apple2Forge.app`. A downloaded Apple2Forge works too: choose the checkout in **Apple2Forge ▸ Settings… ▸ Project folder**.
+3. Drop the disk on the Build tab. Analyze and Wrap (T1) run automatically, and the card shows a compatibility report.
+4. Choose **Export T1 App…**.
+
+![A finished Build tab card for a disk: stage results, compatibility report, and the Export T1 App button](https://github.com/roto31/Apple2Forge/raw/main/docs/images/build-tab-reports.png)
+
+The same `tools/20_wrap_t1.sh` builds the app, so everything on this page applies, including the limits. Run the [boot check](#4-check-that-it-boots) on the exported app.
+
 ## Results so far
 
-The boot check was run on 2026-10-11 against every T1 app built on the maintainer's Mac: 12 apps from 10 disks. Disks are named as they appear in the [Asimov archive](Credits#educational-software).
+The boot check was run on 2026-10-11 against every T1 app built on the maintainer's Mac (12 apps from 10 disks), and then on Music Theory, which was built for this page: 11 disks in all, 9 of which start. Disks are named as they appear in the [Asimov archive](Credits#educational-software).
 
 | Disk | Boot check | Screen at check time |
 |---|---|---|
@@ -147,6 +160,7 @@ These scripts are written for MECC's *Number Munchers* v1.3 (the 4am crack) and 
 
 ## See also
 
+- [Native conversion toolkit](Native-Conversion-Toolkit): the tiers and the Number Munchers results.
 - [Command-line tools](Command-Line-Tools): every script.
 - [Signal flow: T1 and T2 build stages](Signal-Flow#t1-and-t2-build-stages): diagram of the stages.
 - [Credits](Credits): where the educational software comes from.

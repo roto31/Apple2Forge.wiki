@@ -71,6 +71,35 @@ The folder isn't writable, or is inside an app bundle. Choose another folder.
 **A subject seems to be missing titles**
 Titles are sorted by their file names. Those that match no subject rule are left out of the menu. Subjects can be assigned in `library/subject_overrides.json` in a source checkout.
 
+## Build tab
+
+**"The apple2-native project folder was not found. Choose it in Apple2Forge > Settings."**
+The Build tab runs the toolkit's scripts from a checkout of this repository; the app doesn't contain them. Clone the repository, run its setup, then choose the folder in **Apple2Forge ▸ Settings… ▸ Project folder**. See [Apple2Forge: Set up once](Apple2Forge-App#set-up-once).
+
+**"… does not contain the project's tools folder."** (Settings)
+Choose the top folder of the checkout, the one containing `tools/00_setup.sh`.
+
+**The setup check lists a missing item**
+Each item names its fix:
+- **ROM-free emulator:** `tools/15_build_a2emu_norom.sh`.
+- **Apple II+ ROM for builds:** `tools/05_fetch_rom.sh`.
+- **Apple II+ ROM for T1 apps:** `tools/05_fetch_rom.sh --install`.
+- **A failed toolchain gate:** see [Building from source](#building-from-source) below.
+
+Choose **Run Again** afterwards.
+
+**Analyze passes but Wrap (T1) is SKIPPED, "Unsupported"**
+The image isn't a 140K sector image. `.nib` images are recognised but not supported; convert to `.dsk` first. The reason is in **Report** and in `analysis.md`.
+
+**Wrap (T1) FAILED**
+Choose **Show Log**: the failing gate prints its repair step. The causes are the same as in [Make a Mac app from your disk: Troubleshooting](Make-a-Mac-App-from-Your-Disk#troubleshooting).
+
+**There's no Try T2 button**
+T2 is offered only for disks in `tools/t2/profiles.json`. It has one, the Number Munchers v1.3 4am crack. See [T2 for another disk](Native-Conversion-Toolkit#t2-for-another-disk).
+
+**The exported app shows "Apple II ROM not found"**
+T1 apps load your ROM from `~/Library/Application Support/Apple2Forge/roms/apple2plus.rom` on the Mac that runs them. Install it there: see [Installing ROMs](Installing-ROMs).
+
 ## Building from source
 
 Each build script prints which gate failed and why, and writes a log to `work/_logs/`. Common causes:

@@ -8,7 +8,13 @@ The **Library** menu lists about 1,200 educational titles from the Asimov Apple 
 2. Choose where to keep it:
    - **Use Default Location**: `~/Library/Application Support/Apple2Forge/library/`.
    - **Choose Location…**: any folder you can write to, except inside an app bundle. An external drive works.
-3. The main window shows progress through three steps:
+
+   ![The alert that asks where to save the library, with Use Default Location, Choose Location… and Cancel](https://github.com/roto31/Apple2Forge/raw/main/docs/images/library-location-alert.png)
+
+3. The Library tab of the main window shows progress through three steps:
+
+   ![The Library tab during a download: 16 of 2279 files, time left, a progress bar, Cancel, and the script's log](https://github.com/roto31/Apple2Forge/raw/main/docs/images/library-download.png)
+
    1. **Downloading disk images**: about 2,300 `.dsk` files, about 330 MB. Images whose name contains "4am" (copy-protection cracks of other releases) are skipped.
    2. **Building the catalog**: groups disks and sides into titles, and sorts the titles into subjects.
    3. **Checking which machine each title needs**: boots every title for 30 seconds without a window. It tries the Apple ][+ first, and also the Apple //e if the ][+ boot fails or the title's name mentions the //e. Titles that show only a blank screen get up to 2 minutes, for slow loaders. This step needs all three [ROM files](Installing-ROMs) and is skipped without them.
@@ -18,6 +24,12 @@ The **Library** menu lists about 1,200 educational titles from the Asimov Apple 
 Apple2Forge remembers the folder. If you move or rename it in the Finder, Apple2Forge still finds it.
 
 ## Menu commands
+
+![The Library menu: ten subjects, the Math submenu listing titles (some marked "Apple //e"), and the library commands](https://github.com/roto31/Apple2Forge/raw/main/docs/images/library-menu.png)
+
+Titles that need an enhanced Apple //e are marked "— Apple //e"; the rest run on an Apple ][+. When the library is ready, the Library tab shows where it is and how many titles it has:
+
+![The Library tab: location, 1202 titles in 10 subjects, data revision, nothing running](https://github.com/roto31/Apple2Forge/raw/main/docs/images/library-tab.png)
 
 | Command | What it does |
 |---|---|

@@ -1,6 +1,6 @@
 # Command-line tools
 
-Everything Apple2Forge does with the library is done by scripts in `tools/`, which also work on their own. There are also tools that wrap a single Apple ][+ disk image you own into a Mac app; the app needs your own Apple II+ ROM installed on the Mac that runs it. The step-by-step guide, with limits, is [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk). Every script has `--help`; most have `--dry-run`.
+Everything Apple2Forge does is done by scripts in `tools/`, which also work on their own: the library download, catalog and compatibility check, and the [native conversion toolkit](Native-Conversion-Toolkit) that its **Build** tab runs. The toolkit wraps a single Apple ][+ disk image you own into a Mac app, which needs your own Apple II+ ROM installed on the Mac that runs it. The step-by-step guide, with limits, is [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk). Every script has `--help`; most have `--dry-run`.
 
 > **Personal use only.** An app built from a disk image contains the software on that disk, which is copyrighted. Don't share apps you build, or the disk images in them.
 
@@ -11,7 +11,7 @@ Everything Apple2Forge does with the library is done by scripts in `tools/`, whi
 | `tools/00_setup.sh` | Checks the toolchain; clones and builds apple2tc at the pinned commit |
 | `tools/05_fetch_rom.sh [--model=iiplus\|iie] [--install]` | Downloads and assembles the Apple II ROMs; `--install` copies them where the apps look. See [Installing ROMs](Installing-ROMs) |
 | `tools/15_build_a2emu_norom.sh` | Builds the patched, ROM-free emulator: `build/a2emu-norom/a2emu` |
-| `tools/60_build_app.sh` | Builds `build/Apple2Forge.app` |
+| `tools/60_build_app.sh [--release]` | Builds `build/Apple2Forge.app`, which records this checkout as its project folder. `--release` builds `build/release/Apple2Forge.app` for distribution instead: no project folder recorded, debug symbols stripped, and the build fails if a path from this Mac is inside |
 
 Details: [Building from source](Building-from-Source).
 
@@ -48,7 +48,14 @@ The app binary has modes for scripting and testing. Run it as `Apple2Forge.app/C
 | `--print-launch=TITLE_ID` | Prints the emulator arguments for a title and exits |
 | `--launch=TITLE_ID` | Starts normally, then starts the title, as the Library menu does |
 | `--swap-after=S:D:PATH` | `S` seconds after start, inserts `disks/PATH` into drive `D`, as the Disk menu does |
+| `--build=DISK [--t2]` | Runs the Build tab's pipeline on `DISK` without a window, prints each stage and the compatibility report, then exits: 0 when Analyze and Wrap (T1) pass, and with `--t2` the T2 stages too |
+| `--project=DIR` | Uses `DIR` as the project folder (a checkout of this repository) for this run |
+| `--builds-dir=DIR` | Writes builds to `DIR` instead of `~/Library/Application Support/Apple2Forge/builds/` |
+| `--drop=PATH` | Starts normally, then queues `PATH` as a drop on the Build tab does (repeatable; with `--t2`, tries T2) |
+| `--quit-after-build=S` | Quits `S` seconds after the build queue empties (for tests) |
 | `--defaults-suite=NAME` | Keeps settings in a separate defaults domain (for tests) |
+
+See [Apple2Forge: Command line](Apple2Forge-App#command-line).
 
 ## The emulator: `a2emu`
 
@@ -95,6 +102,17 @@ tools/55_wrap_t2.sh            # → work/<disk>/t2/<name> (T2-hybrid).app
 
 The T2-hybrid app needs no ROM. In it, the game's **Quit** restarts at the title screen instead of rebooting the disk.
 
+`tools/t2/profiles.json` lists the disks T2 is attempted for, matched by SHA-256, with the play sessions `40_coverage.sh` replays. The Build tab offers **Try T2** only for these. It has one entry, the Number Munchers v1.3 4am crack. See [T2 for another disk](Native-Conversion-Toolkit#t2-for-another-disk).
+
+### Recording your own play session
+
+```bash
+tools/45_record.sh "My Disk.dsk"                         # play in a window, then close it → work/<disk>/recordings/<time>/
+tools/45_record.sh "My Disk.dsk" --out DIR --replay      # replay DIR/session.keys from boot and compare
+```
+
+The recorder runs `a2emu` with key tracing and code collection. When the window closes, `record.md` reports the keys and the executed bytes per memory region. The report appears then, not live. **Replay** says whether exactly the recorded code ran again. This is the first step towards a T2 profile, and it is what the Build tab's **Record Coverage…** runs.
+
 All generated files (analysis, captures, C code, apps) stay in the `work/` folder, which Git ignores.
 
-The stages and their data flow are diagrammed in [Signal flow](Signal-Flow#t1-and-t2-build-stages).
+The stages and their data flow are diagrammed in [Signal flow](Signal-Flow#t1-and-t2-build-stages). The Number Munchers results are in [Native conversion toolkit](Native-Conversion-Toolkit#case-study-number-munchers).
