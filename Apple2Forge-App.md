@@ -19,6 +19,8 @@ The app opens on the **Build** tab. To play the library, choose the **Library** 
 
 ![The Library menu with the Math submenu open](https://github.com/roto31/Apple2Forge/raw/main/docs/images/library-menu.png)
 
+On first launch, Apple2Forge can install ROMs and download the library for you ([Getting started — first-run setup](Getting-Started#first-run-setup-roms-and-library)). If you skip the library download, the Library tab shows a banner with **Download Now…** until a catalog exists.
+
 The Library tab is covered in its own guides:
 
 - [Getting started](Getting-Started): install and first launch.
@@ -41,13 +43,13 @@ On first launch, and when you choose **Run Again**, the Build tab's **Setup chec
 
 ### Build a disk
 
-1. Drop `.dsk`, `.do`, `.po` or `.nib` images on the Build tab, or on the Apple2Forge icon in the Dock or Finder. **Choose Disk Images…** does the same. Other files are refused with a message.
-2. Each disk gets a card. Disks build one at a time, through these stages:
+1. Drop `.dsk`, `.do`, `.po` or `.nib` images on the Build tab, or on the Apple2Forge icon in the Dock or Finder. **Choose Disk Images…** does the same. Other files are refused with a message. Disks that share a title (for example Side A and Side B) are grouped into **one** card and **one** T1 app with every side.
+2. Each title gets a card (one disk still works as before). Builds run one at a time, through these stages:
 
    | Stage | Script run in the project folder | When |
    |---|---|---|
    | Analyze | `tools/10_analyze.sh` | Always |
-   | Wrap (T1) | `tools/20_wrap_t1.sh` | Always, if Analyze marks the disk supported |
+   | Wrap (T1) | `tools/20_wrap_t1.sh` (all sides, `--model=auto`, your ROM folder) | Always, if Analyze marks the boot side supported |
    | Capture | `tools/30_capture.sh` | Only with **Try T2**, for a disk with a T2 profile |
    | Coverage | `tools/40_coverage.sh` (the profile's sessions) | Same |
    | Recompile (T2) | `tools/50_recompile.sh`, then `tools/55_wrap_t2.sh` | Same |
@@ -101,7 +103,7 @@ Rebuilding moves the previous results into `previous-<time>/`. Intermediate file
 |---|---|
 | Picture | **Smooth** (the default: sharp pixels, solid colours) or **Classic** (the softer picture of a colour monitor). See [Playing games](Playing-Games#display-style). |
 | Sound | **Play sound**. Off starts games silent; the sound button over the game turns it on. |
-| Machine | The Apple ][+, Apple //e and //e video ROMs, each with **Choose…** and **Restore Previous** (see [Installing ROMs](Installing-ROMs#option-3-in-settings)); **Speed**, Normal or Fast (5×); and **Start in joystick mode**. |
+| Machine | The Apple ][+, Apple //e and //e video ROMs, each with **Choose…** and **Restore Previous** (see [Installing ROMs](Installing-ROMs#option-4-in-settings)); **Speed**, Normal or Fast (5×); and **Start in joystick mode**. |
 | Controls | When the [buttons over the game](Playing-Games#buttons-over-the-game) appear: **Show when the mouse moves** (the default), **Always show** or **Hide**. |
 | Build | The project folder (**Choose…**, **Show Work Folder**, the pinned apple2tc commit), the ROM the builds use, the builds folder, and the same setup checklist as the Build tab. |
 
