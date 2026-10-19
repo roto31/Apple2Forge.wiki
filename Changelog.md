@@ -9,6 +9,30 @@ All notable changes to this project (the native conversion toolkit and the bundl
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-10-18
+
+Favorites, lesson plans and saved places; a new app icon and Liquid Glass controls on macOS 26; and games start again on macOS 14 to 26.
+
+### Added
+- **Favorites and Recents** menus, a **Manage Favorites** window, and lesson plans you can export and import (`.a2lesson`); importing replaces Favorites and lists any titles your library doesn't have. See [Favorites and Recents](Apple2Forge-App#favorites-and-recents) and [Lesson plans](Apple2Forge-App#lesson-plans).
+- **Saved places:** the game window's Save button, plus automatic saves when you close the window or quit. Starting a saved title again offers **Resume**, **Start Over** or **Cancel**. See [Saved places](Apple2Forge-App#saved-places).
+- Game windows show the machine model and use Apple II case colours.
+- **App icon:** a glowing floppy disk on an anvil over the six classic stripes, with Light, Dark, Clear and Tinted styles on macOS 26. See [Apple2Forge — Appearance](Apple2Forge-App#appearance).
+
+### Changed
+- **Liquid Glass on macOS 26:** buttons, the Library banner, the Build tab's drop highlight and the model badge use Liquid Glass, while windows keep the beige Apple II look. macOS 14 and 15 look as before. See [Apple2Forge — Appearance](Apple2Forge-App#appearance).
+
+### Fixed
+- **Games wouldn't start on macOS 14 to 26** in 0.4.0: the bundled emulator required macOS 27. The emulator and the T1 and T2-hybrid apps now run on macOS 13 or later, and Apple2Forge on macOS 14 or later, as documented in [Getting started — requirements](Getting-Started#requirements).
+
+### Build
+- The emulator and T2 engine builds target macOS 13, and new gates fail any build whose binaries need a newer macOS than declared. See [Building from source](Building-from-Source#prerequisites).
+- New `tools/62_build_icon.sh` compiles the app icon; `tools/60_build_app.sh` runs it, so building the app now needs Xcode 26 or later. See [Building from source](Building-from-Source#4-tools60_build_appsh).
+
+### Known limitations
+- Saved places resume only on the Apple ][+; titles that need the //e always start from the title disk.
+- The macOS 13 target was checked on each binary's build record, and the release was tested on macOS 27; it hasn't yet been run on macOS 13 to 26 or on an Intel Mac.
+
 ## [0.4.0] - 2026-10-11
 
 Apple2Forge now runs on Intel Macs as well as Apple silicon, and it's signed and notarized, so it opens without the Privacy & Security step.

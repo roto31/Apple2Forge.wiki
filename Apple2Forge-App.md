@@ -28,6 +28,26 @@ The Library tab is covered in its own guides:
 - [Educational library](Educational-Library): downloading, location, subjects, which machine each title runs on.
 - [Playing games](Playing-Games) and [Disk swapping](Disk-Swapping).
 
+### Favorites and Recents
+
+The **Favorites** menu lists the titles you've starred; choose one to start it. While a library title is running, **Favorites ▸ Add “…” to Favorites** (or the **Favorite** checkbox on the Library tab) stars it. **Clear Favorites…** empties the list after asking. The **Recents** menu lists the last 10 titles you started, newest first; **Clear Recents** empties it. A title that's no longer in your library shows as "(not in your library)" and can't be started.
+
+**Favorites ▸ Manage Favorites…** opens a window with your Favorites on the left (drag to reorder, the minus button removes one) and the whole library on the right, with a search field and an **Add** button per title.
+
+### Lesson plans
+
+A lesson plan is your Favorites list plus a name and notes for students, saved as an `.a2lesson` file to share with another Mac. Set the name and notes in Manage Favorites, then choose **Export Lesson Plan…** (in the window or the Favorites menu). **Import Lesson Plan…**, or double-clicking an `.a2lesson` file, replaces your Favorites with the plan's titles, in its order. Titles the plan names but your library doesn't have are listed once the import finishes.
+
+### Saved places
+
+Apple2Forge keeps one saved place per library title. It saves when you click **Save** in the buttons over the game, when you close the game window, and when you quit Apple2Forge. The next time you start that title, it asks:
+
+- **Resume** carries on from the saved place.
+- **Start Over** boots the title disk from the beginning. The saved place is kept until you save again.
+- **Cancel** doesn't start the title.
+
+Only Apple ][+ titles can be resumed; titles that need the Apple //e always start from the title disk. If a saved place can't be used (for example, a disk it used is no longer in the library, or it was made by a different version of Apple2Forge), Apple2Forge says why and offers **Start Over**. Saved places live in `~/Library/Application Support/Apple2Forge/saves/`, one folder per title; delete a folder to forget that title's place.
+
 ## Build tab
 
 ### Set up once
@@ -106,6 +126,16 @@ Rebuilding moves the previous results into `previous-<time>/`. Intermediate file
 | Machine | The Apple ][+, Apple //e and //e video ROMs, each with **Choose…** and **Restore Previous** (see [Installing ROMs](Installing-ROMs#option-4-in-settings)); **Speed**, Normal or Fast (5×); and **Start in joystick mode**. |
 | Controls | When the [buttons over the game](Playing-Games#buttons-over-the-game) appear: **Show when the mouse moves** (the default), **Always show** or **Hide**. |
 | Build | The project folder (**Choose…**, **Show Work Folder**, the pinned apple2tc commit), the ROM the builds use, the builds folder, and the same setup checklist as the Build tab. |
+
+## Appearance
+
+Apple2Forge's windows use the beige and brown of the Apple II case on every macOS version, in Light and Dark mode. On macOS 26 the controls use Liquid Glass: each window's main action (such as **Choose Disk Images…**) is a blue glass button, other buttons are clear glass, the Library banner floats on a glass panel, the Build tab's drop zone lights up in glass while you drag a disk over it, and the model badge is glass tinted with the case colour. On macOS 14 and 15 the controls are standard macOS buttons.
+
+![Manage Favorites on macOS 26: beige window, glass Add, Import and Export buttons](https://github.com/roto31/Apple2Forge/raw/main/docs/images/appearance-glass.png)
+
+The app icon is a glowing 5.25" disk on a blacksmith's anvil, with tongs, a raised hammer and sparks, over the six classic stripes. On macOS 26 it follows the Light, Dark, Clear and Tinted icon styles.
+
+<img src="images/app-icon.png" alt="Apple2Forge app icon: a glowing floppy disk on an anvil over rainbow stripes" width="160">
 
 ## Command line
 
