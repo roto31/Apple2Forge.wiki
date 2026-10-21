@@ -19,7 +19,7 @@ The app opens on the **Build** tab. To play the library, choose the **Library** 
 
 ![The Library menu with the Math submenu open](https://github.com/roto31/Apple2Forge/raw/main/docs/images/library-menu.png)
 
-On first launch, Apple2Forge can install ROMs and download the library for you ([Getting started — first-run setup](Getting-Started#first-run-setup-roms-and-library)). If you skip the library download, the Library tab shows a banner with **Download Now…** until a catalog exists.
+On first launch, Apple2Forge can install ROMs and download the library for you ([Getting started — first-run setup](Getting-Started#first-run-setup-command-line-tools-roms-and-library)). If you skip the library download, the Library tab shows a banner with **Download Now…** until a catalog exists.
 
 The Library tab is covered in its own guides:
 

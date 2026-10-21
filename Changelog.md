@@ -9,6 +9,35 @@ All notable changes to this project (the native conversion toolkit and the bundl
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-10-20
+
+First run now installs Python for you: on a Mac without Apple's Command Line Tools, Apple2Forge offers to install them before the ROM and library steps.
+
+### Added
+- **Install Apple's Command Line Tools?** at first run, when Python is missing and the ROM download or library download needs it. Apple2Forge opens Apple's installer and continues by itself once the tools are installed; **Continue Without** skips it. See [Getting started](Getting-Started#first-run-setup-command-line-tools-roms-and-library).
+
+### Changed
+- **Download and Install** (ROMs) and **Library ▸ Download Educational Library…** offer the same install instead of stopping with "python3 is missing".
+
+### Known limitations
+- Not yet run on macOS 13 to 26: the minimum versions are checked on each binary's build record.
+- Not yet run on an Intel Mac; the Intel code was tested under Rosetta only.
+
+## [0.6.0] - 2026-10-19
+
+Apple's Disk II boot ROM and character ROM are no longer built into the app: they come from files you install, like the system ROMs.
+
+### Added
+- Two more files in the ROM folder: `disk2-p5.rom`, the Disk II boot ROM that every title needs to boot its disk, and `apple2plus-video.rom`, the Apple ][+ character ROM (optional). **Download and Install** and `tools/05_fetch_rom.sh` fetch both. If you finished setup with an earlier version, Apple2Forge asks once for the boot ROM. See [Installing ROMs](Installing-ROMs#which-files).
+- Without the Apple ][+ character ROM, Apple ][+ text uses a font drawn for Apple2Forge.
+
+### Security
+- **No Apple firmware in the app any more.** Up to 0.5.0 the bundled emulator contained the Disk II boot ROM and the Apple ][+ character ROM; both now come from files you install. See [Third-party notices](Third-Party-Notices#apple-firmware).
+
+### Known limitations
+- Not yet run on macOS 13 to 26: the minimum versions are checked on each binary's build record.
+- Not yet run on an Intel Mac; the Intel code was tested under Rosetta only.
+
 ## [0.5.0] - 2026-10-18
 
 Favorites, lesson plans and saved places; a new app icon and Liquid Glass controls on macOS 26; and games start again on macOS 14 to 26.
@@ -39,7 +68,7 @@ Apple2Forge now runs on Intel Macs as well as Apple silicon, and it's signed and
 
 ### Added
 - **Intel support.** Apple2Forge.app, its emulator, and the T1 and T2-hybrid apps the toolkit builds are universal binaries (arm64 + x86_64). The Intel half was tested under Rosetta on Apple silicon. See [Getting started — requirements](Getting-Started#requirements) and [FAQ](FAQ#does-it-run-on-an-intel-mac).
-- **First-run setup:** Apple2Forge can download and install ROMs on first launch, or you can choose your own files. It can also download the educational library to the default folder; if you skip that step, the Library tab reminds you with **Download Now…**. See [Getting started](Getting-Started#first-run-setup-roms-and-library) and [Installing ROMs](Installing-ROMs#option-1-first-launch-in-apple2forge).
+- **First-run setup:** Apple2Forge can download and install ROMs on first launch, or you can choose your own files. It can also download the educational library to the default folder; if you skip that step, the Library tab reminds you with **Download Now…**. See [Getting started](Getting-Started#first-run-setup-command-line-tools-roms-and-library) and [Installing ROMs](Installing-ROMs#option-1-first-launch-in-apple2forge).
 - T1 apps can bundle every disk and side of a title, pick Apple ][+ or enhanced //e automatically, and swap disks from a **Disk** menu. See [Make a Mac app from your disk](Make-a-Mac-App-from-Your-Disk), [Playing games — T1 disk menu](Playing-Games#changing-disks-in-a-t1-app), and [Apple2Forge — Build tab](Apple2Forge-App#build-a-disk).
 
 ### Security

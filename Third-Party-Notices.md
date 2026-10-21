@@ -88,11 +88,10 @@ SOFTWARE.
 ## Apple firmware
 
 - **No Apple II system ROM is in this repository or in the released app.** The emulator refuses to start without a ROM file you install yourself: see [Installing ROMs](Installing-ROMs).
-- **The released app does contain two pieces of Apple-derived firmware data**, both from upstream apple2tc and compiled into the bundled `a2emu`:
-  1. **The 256-byte Disk II controller boot PROM** (the P5 "boot 0" code at `$C600`), from `lib/a2io/disk2.c`.
-  2. **The 2 KB Apple ][ text font**, from `lib/a2io/font.cpp`. Upstream notes that it is adapted from apple2js's `apple2_char.ts`, which reproduces the Apple ][ character-generator ROM. It draws 40-column text on the Apple ][+.
-
-  Neither is in this repository's source files. Loading both from files you supply, as the system ROMs already are, is planned.
+- **From 0.6.0, the released app contains no Apple firmware data either.** Up to 0.5.x, the bundled `a2emu` had two pieces compiled in from upstream apple2tc: the 256-byte Disk II controller boot PROM (P5, 341-0027) from `lib/a2io/disk2.c`, and the Apple ][+ character ROM (341-0036) from `lib/a2io/font.cpp`. The build now removes both:
+  1. **The Disk II boot ROM** is loaded from `disk2-p5.rom`, a file you install like the system ROMs. Booting a disk needs it.
+  2. **The Apple ][+ character ROM** is loaded from `apple2plus-video.rom` when you install it. Without it, Apple ][+ text uses a 5×7 font drawn for Apple2Forge. The build checks that this font shares no 16-byte run with Apple's character ROMs.
+- Apple, Apple II, Apple ][+, Apple //e and Disk II are trademarks of Apple Inc. This project is not affiliated with or endorsed by Apple.
 - Apple, Apple II, Apple ][+, Apple //e and Disk II are trademarks of Apple Inc. This project is not affiliated with or endorsed by Apple.
 
 ## Disk images

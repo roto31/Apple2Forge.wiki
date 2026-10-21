@@ -3,7 +3,7 @@
 ## Requirements
 
 - macOS 14 (Sonoma) or later, on Apple silicon or Intel. From 0.4.0 the release is a universal app. Its Intel half has been tested under Rosetta on Apple silicon, not yet on an Intel Mac. Releases 0.3.0 and earlier are Apple silicon (arm64) only.
-- **Python 3** for the library download, catalog and compatibility check, which Apple2Forge runs as scripts. Python 3 comes with the Xcode Command Line Tools: run `xcode-select --install` in Terminal if `python3 --version` reports that it is missing.
+- **Python 3** for the ROM download, library download, catalog and compatibility check, which Apple2Forge runs as scripts. Python 3 comes with Apple's free Command Line Tools. From 0.7.0, first-run setup offers to install them if they are missing; with earlier releases, run `xcode-select --install` in Terminal.
 - About 330 MB of free space for the educational library.
 - The Apple II ROM files: see [Installing ROMs](Installing-ROMs).
 
@@ -30,12 +30,13 @@ Releases 0.3.0 and earlier, and apps built on another Mac (for example a T1 app 
 
 After that it opens normally.
 
-## First-run setup (ROMs and library)
+## First-run setup (Command Line Tools, ROMs and library)
 
-The first time Apple2Forge opens after macOS lets it run, it asks two questions:
+The first time Apple2Forge opens after macOS lets it run, it asks up to three questions:
 
-1. **ROMs** — You can download and install the Apple ][+ and enhanced //e ROMs automatically (from the same mirror as [Installing ROMs](Installing-ROMs#option-2-with-the-script-recommended-for-developers)), choose your own ROM files with the file picker, or skip for now. Use ROMs only if you are entitled to.
-2. **Educational library** — You can download the games and applications to the default folder (`~/Library/Application Support/Apple2Forge/library/`), or choose **Not Now**. If you skip, the **Library** tab shows a reminder and **Download Now…**; you can also use **Library ▸ Download Educational Library…** any time.
+1. **Command Line Tools** (0.7.0 and later, only if Python is missing) — Choose **Install…** and macOS opens its own installer; it takes a few minutes and may ask for an administrator password. Apple2Forge waits and continues by itself once the tools are installed. **Skip for Now** or **Continue Without** moves on; the ROM download and library download offer the install again when you use them.
+2. **ROMs** — You can download and install the Apple ][+ and enhanced //e ROMs automatically (from the same mirror as [Installing ROMs](Installing-ROMs#option-2-with-the-script-recommended-for-developers)), choose your own ROM files with the file picker, or skip for now. Use ROMs only if you are entitled to.
+3. **Educational library** — You can download the games and applications to the default folder (`~/Library/Application Support/Apple2Forge/library/`), or choose **Not Now**. If you skip, the **Library** tab shows a reminder and **Download Now…**; you can also use **Library ▸ Download Educational Library…** any time.
 
 This setup runs once. To see it again, delete the `firstRunCompleted` key from Apple2Forge's preferences, or pass `--skip-first-run` when launching from Terminal to bypass it (for scripts and tests).
 
